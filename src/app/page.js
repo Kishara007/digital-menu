@@ -24,6 +24,8 @@ export default function Home() {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [noteForm, setNoteForm] = useState({ name: "", note: "" });
   const [submitStatus, setSubmitStatus] = useState("idle"); // idle, submitting, success, error
+  const [rating, setRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
 
   useGSAP(() => {
     if (!loading) {
@@ -153,13 +155,16 @@ export default function Home() {
     e.preventDefault();
     setSubmitStatus("submitting");
     try {
+      const finalNote = rating > 0 ? `rate - ${rating} | ${noteForm.note}` : noteForm.note;
+      
       await fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ name: noteForm.name, note: noteForm.note })
+        body: JSON.stringify({ name: noteForm.name, note: finalNote })
       });
       setSubmitStatus("success");
       setNoteForm({ name: "", note: "" });
+      setRating(0);
       
       setTimeout(() => {
         setIsNoteOpen(false);
@@ -173,7 +178,10 @@ export default function Home() {
 
   const closeNoteModal = () => {
     setIsNoteOpen(false);
-    setTimeout(() => setSubmitStatus("idle"), 300);
+    setTimeout(() => {
+      setSubmitStatus("idle");
+      setRating(0);
+    }, 300);
   };
 
   if (loading) {
@@ -356,6 +364,31 @@ export default function Home() {
                     value={noteForm.name}
                     onChange={(e) => setNoteForm({ ...noteForm, name: e.target.value })}
                   />
+                </div>
+                <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+                  <label>Your Rating</label>
+                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <svg 
+                        key={star}
+                        xmlns="http://www.w3.org/2000/svg" 
+                        width="32" 
+                        height="32" 
+                        viewBox="0 0 24 24" 
+                        fill={(hoverRating || rating) >= star ? "var(--primary-green)" : "none"} 
+                        stroke="var(--primary-green)" 
+                        strokeWidth="1.5" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        style={{ cursor: 'pointer', transition: 'all 0.2s ease', transform: (hoverRating || rating) >= star ? 'scale(1.1)' : 'scale(1)' }}
+                        onClick={() => setRating(star)}
+                        onMouseEnter={() => setHoverRating(star)}
+                        onMouseLeave={() => setHoverRating(0)}
+                      >
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                      </svg>
+                    ))}
+                  </div>
                 </div>
                 <div className="form-group">
                   <label htmlFor="feedback">A note for the Chef 👨‍🍳 (Required)</label>

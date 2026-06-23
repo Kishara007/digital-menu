@@ -555,3 +555,24 @@ body {
   50% { opacity: 0.4; }
 }
 
+
+/* --- Desktop Enhancements --- */
+@media (min-width: 1024px) {
+  /* Bump up description text for readability on large screens */
+  .item-description {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  /* Pull price badge closer to the text */
+  .item-details {
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+
+  .item-text-content {
+    flex: 0 1 auto;
+    max-width: 75%;
+  }
+}
+
