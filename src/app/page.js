@@ -10,6 +10,37 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
+const ImageWithLoader = ({ src, alt, className, ...props }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  
+  return (
+    <>
+      {!isLoaded && !hasError && (
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1 }}>
+          <div className="creative-loader" style={{ width: '30px', height: '30px', borderWidth: '2px', opacity: 0.4 }}></div>
+        </div>
+      )}
+      <Image
+        src={src || "/default_image.png"}
+        alt={alt}
+        className={className}
+        {...props}
+        onLoad={() => setIsLoaded(true)}
+        onError={() => {
+          setIsLoaded(true);
+          setHasError(true);
+        }}
+        style={{ 
+          opacity: isLoaded || hasError ? 1 : 0, 
+          transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          zIndex: 2
+        }}
+      />
+    </>
+  );
+};
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [isNoteOpen, setIsNoteOpen] = useState(false);
@@ -109,7 +140,9 @@ export default function Home() {
           }
           if (json.data.settings) {
             const restaurantName = json.data.settings["Restaurant Name"] || "Our Restaurant";
-            const theme1 = json.data.settings["Theme Color 1"] || "#0c5641";
+            let rawTheme1 = json.data.settings["Theme Color 1"] || "#0c5641";
+            const isDarkTheme = rawTheme1.toLowerCase().includes("|dark");
+            const theme1 = rawTheme1.replace(/\|dark/gi, "").trim();
             const theme2 = json.data.settings["Theme Color 2"] || "#083c2c";
             
             setSettings({
@@ -126,6 +159,17 @@ export default function Home() {
             document.documentElement.style.setProperty('--border-color', theme1);
             document.documentElement.style.setProperty('--bg-green', theme2);
             document.documentElement.style.setProperty('--price-green', theme1);
+            
+            // Apply Dark Theme if requested
+            if (isDarkTheme) {
+              document.documentElement.style.setProperty('--card-bg', '#232b35');
+              document.documentElement.style.setProperty('--card-hover-bg', '#1e252e');
+              document.documentElement.style.setProperty('--desc-color', '#ffffff');
+            } else {
+              document.documentElement.style.setProperty('--card-bg', '#fff');
+              document.documentElement.style.setProperty('--card-hover-bg', '#f9fdfa');
+              document.documentElement.style.setProperty('--desc-color', '#555');
+            }
             
             // Update browser tab icon color
             const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${theme1}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>`;
@@ -312,7 +356,7 @@ export default function Home() {
                   >
                     <div className="item-number">{index + 1}</div>
                     <div className="item-image-wrapper">
-                      <Image
+                      <ImageWithLoader
                         src={item.image}
                         alt={item.title}
                         fill

@@ -25,7 +25,7 @@ body {
 }
 
 .menu-wrapper {
-  background-color: #fff;
+  background-color: var(--card-bg, #fff);
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -49,7 +49,7 @@ body {
 }
 
 .menu-cell {
-  background-color: #fff;
+  background-color: var(--card-bg, #fff);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -85,7 +85,7 @@ body {
 /* Category Divider */
 .category-divider {
   grid-column: 1 / -1;
-  background-color: #fff;
+  background-color: var(--card-bg, #fff);
   color: var(--primary-green);
   padding: 2rem 2rem 1rem 2rem;
   text-align: center;
@@ -154,7 +154,7 @@ body {
 }
 
 .item-cell:hover {
-  background-color: #f9fdfa;
+  background-color: var(--card-hover-bg, #f9fdfa);
 }
 
 .item-number {
@@ -223,7 +223,7 @@ body {
 }
 
 .item-description {
-  color: #555;
+  color: var(--desc-color, #555);
   font-size: 0.9rem;
   line-height: 1.4;
 }
@@ -255,7 +255,7 @@ body {
   align-items: center;
   padding: 1rem 1.5rem;
   border-bottom: var(--border-width) solid var(--border-color);
-  background-color: #f9fdfa;
+  background-color: var(--card-hover-bg, #f9fdfa);
   gap: 1rem;
 }
 
@@ -312,7 +312,7 @@ body {
   padding: 0.6rem 2.5rem 0.6rem 1.2rem;
   border: 2px solid var(--primary-green);
   border-radius: 30px;
-  background-color: #fff;
+  background-color: var(--card-bg, #fff);
   color: var(--primary-green);
   font-family: var(--font-inter), sans-serif;
   font-weight: 700;
@@ -406,7 +406,7 @@ body {
 }
 
 .modal-content {
-  background: #fff;
+  background: var(--card-bg, #fff);
   padding: 2.5rem;
   border-radius: 16px;
   width: 100%;
@@ -433,12 +433,12 @@ body {
   border: none;
   font-size: 2rem;
   cursor: pointer;
-  color: #999;
+  color: var(--desc-color, #999);
   line-height: 1;
 }
 
 .modal-close:hover {
-  color: #333;
+  color: var(--primary-green);
 }
 
 .form-group {
@@ -452,22 +452,25 @@ body {
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
-  color: #333;
+  color: var(--desc-color, #333);
 }
 
 .form-group input, .form-group textarea {
   width: 100%;
   padding: 0.8rem;
-  border: 2px solid #ddd;
+  border: 2px solid var(--primary-green);
   border-radius: 8px;
   font-family: var(--font-inter), sans-serif;
   font-size: 1rem;
-  transition: border-color 0.3s;
+  background-color: var(--card-hover-bg, #fff);
+  color: var(--desc-color, #333);
+  transition: all 0.3s;
 }
 
 .form-group input:focus, .form-group textarea:focus {
   outline: none;
   border-color: var(--primary-green);
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
 }
 
 .submit-btn {
