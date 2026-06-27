@@ -25,6 +25,7 @@ const ImageWithLoader = ({ src, alt, className, ...props }) => {
         src={src || "/default_image.png"}
         alt={alt}
         className={className}
+        priority={props.priority}
         {...props}
         onLoad={() => setIsLoaded(true)}
         onError={() => {
@@ -360,6 +361,7 @@ export default function Home() {
                         src={item.image}
                         alt={item.title}
                         fill
+                        priority={index < 4}
                         className="item-image"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
